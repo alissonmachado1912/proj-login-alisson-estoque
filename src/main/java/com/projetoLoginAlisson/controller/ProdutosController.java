@@ -13,31 +13,39 @@ import java.util.List;
 @CrossOrigin("*")
 public class ProdutosController {
 
-    @Autowired
-    private ProdutosService service;
+	@Autowired
+	private ProdutosService service;
 
-    @GetMapping
-    public List<Produtos> listar() {
-        return service.listar();
-    }
+	@GetMapping
+	public List<Produtos> listar() {
+		return service.listar();
+	}
 
-    @GetMapping("/{id}")
-    public Produtos buscar(@PathVariable Long id) {
-        return service.buscarPorId(id);
-    }
+	@GetMapping("/{id}")
+	public Produtos buscar(@PathVariable Long id) {
+		return service.buscarPorId(id);
+	}
 
-    @PostMapping
-    public Produtos salvar(@RequestBody Produtos produtos) {
-        return service.salvar(produtos);
-    }
+	@PostMapping
+	public Produtos salvar(@RequestBody Produtos produtos) {
 
-    @PutMapping
-    public Produtos atualizar(@RequestBody Produtos produtos) {
-        return service.atualizar(produtos);
-    }
+		Produtos salvo = service.salvar(produtos);
 
-    @DeleteMapping("/{id}")
-    public void deletar(@PathVariable Long id) {
-        service.deletar(id);
-    }
+		System.out.println("Produto salvo: " + salvo);
+
+		return salvo;
+	}
+
+	@PutMapping("/{id}")
+	public Produtos atualizar(@PathVariable Long id, @RequestBody Produtos produtos) {
+
+		produtos.setId(id);
+
+		return service.atualizar(produtos);
+	}
+
+	@DeleteMapping("/{id}")
+	public void deletar(@PathVariable Long id) {
+		service.deletar(id);
+	}
 }
